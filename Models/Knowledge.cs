@@ -18,6 +18,10 @@ public class Knowledge
     [JsonProperty("ef", NullValueHandling = NullValueHandling.Ignore)]
     [JsonPropertyName("ef")]
     public string? ExtendsFrom { get; set; }
+
+    [JsonProperty("kor", NullValueHandling = NullValueHandling.Ignore)]
+    [JsonPropertyName("kor")]
+    public KnowledgeOverrideRule[]? KnowledgeOverrideRules { get; set; }
     
     [JsonProperty("asl", NullValueHandling = NullValueHandling.Ignore)]
     [JsonPropertyName("asl")]
