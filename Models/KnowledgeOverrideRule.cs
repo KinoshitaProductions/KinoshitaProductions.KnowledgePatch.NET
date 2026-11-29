@@ -4,6 +4,8 @@ namespace KinoshitaProductions.KnowledgePatch.Models;
 
 public sealed class KnowledgeOverrideRule
 {
+    private static readonly Version ZeroVersion = new(0, 0, 0, 0);
+
     [JsonProperty("a", DefaultValueHandling = DefaultValueHandling.Ignore)]
     [JsonPropertyName("a")]
     [System.Text.Json.Serialization.JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
@@ -76,22 +78,26 @@ public sealed class KnowledgeOverrideRule
 
     internal static bool TryParseNormalizedVersion(string? rawVersion, out Version normalized)
     {
-        normalized = new Version(0, 0, 0, 0);
+        normalized = ZeroVersion;
         if (string.IsNullOrWhiteSpace(rawVersion))
             return false;
 
-        var trimmed = rawVersion.Trim();
-        var suffixIndex = trimmed.IndexOfAny(new[] { '-', '+' });
-        if (suffixIndex >= 0)
-            trimmed = trimmed[..suffixIndex];
+        var s = rawVersion.TrimStart();
+        var end = 0;
+        while (end < s.Length && (s[end] is >= '0' and <= '9' || s[end] == '.'))
+            ++end;
 
-        if (trimmed.Length == 0)
+        if (end > 0 && s[end - 1] == '.' && end < s.Length && !char.IsWhiteSpace(s[end]))
+            --end;
+
+        if (end == 0)
             return false;
 
-        if (!trimmed.Contains('.'))
-            trimmed += ".0";
+        var prefix = s[..end];
+        if (!prefix.Contains('.'))
+            prefix += ".0";
 
-        if (!Version.TryParse(trimmed, out var parsed) || parsed == null)
+        if (!Version.TryParse(prefix, out var parsed) || parsed == null)
             return false;
 
         normalized = new Version(
