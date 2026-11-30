@@ -50,8 +50,8 @@ public class Knowledge
     [JsonPropertyName("rrt")]
     public FlexiblePropertyTransform[]? RawResponseTransforms { get; set; }
     // it'd be nice to have options set based on headers, but this will work for now
-    [JsonProperty("ob", NullValueHandling = NullValueHandling.Ignore)]
-    [JsonPropertyName("ob")]
+    [JsonProperty("o", NullValueHandling = NullValueHandling.Ignore)]
+    [JsonPropertyName("o")]
     public Dictionary<string, string>? OptionsBase { get; set; }
     protected FrozenDictionary<string, string> Options { get; set; } = FrozenDictionary<string, string>.Empty;
     // ReSharper disable once MemberCanBePrivate.Global
